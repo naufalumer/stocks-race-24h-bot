@@ -24,8 +24,6 @@ set tried, while a slow EMA-cross system with a trend filter made money.
   entry fill, so at most 43.75% of equity sits in one symbol (cap is 50%).
 - Exit: EMA(12) crosses back below EMA(48), or a 1.5% trailing stop from the peak
   since entry. After an exit the symbol rests 15 bars.
-- On the dev window the core lane alone makes 3 round trips plus 2 pyramid adds
-  (8 filled orders).
 
 ### Dip (pullback, small size)
 
@@ -36,7 +34,7 @@ set tried, while a slow EMA-cross system with a trend filter made money.
   After an exit the symbol rests 5 bars (a separate cooldown from the core lane,
   so a dip exit can never block a core cross).
 - This lane exists because the race pays only entries with 20+ trades. It adds
-  4 small round trips on the dev window (8 filled orders) at a small cost to the
+  a handful of small round trips on the dev window at a small cost to the
   core's edge, and it only trades the volatile symbols when they are actually
   moving.
 
